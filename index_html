@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Lanka: El Despertar de los Sentidos · Renace Viajando</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96B;
+    --deep: #0D0A05;
+    --bark: #1A1208;
+    --earth: #2C1F0E;
+    --cream: #F5EDD8;
+    --cream-light: #FBF6EC;
+    --leaf: #3D6B2C;
+    --terracotta: #A0442A;
+    --mist: #8BA89C;
+    --text: #1C1207;
+    --text-soft: #4A3B25;
+    --early: #C9A84C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream-light);
+    color: var(--text);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 20px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── URGENCY TOP BAR ── */
+  .top-bar {
+    background: var(--terracotta);
+    padding: 0.75rem 1.5rem;
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: white;
+    letter-spacing: 0.04em;
+  }
+  .top-bar strong { font-weight: 700; }
+  .top-bar .counter {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    border-radius: 4px;
+    padding: 0.1em 0.6em;
+    font-weight: 700;
+    margin: 0 0.3em;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,0.18) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 80% at 80% 70%, rgba(61,107,44,0.15) 0%, transparent 60%),
+      linear-gradient(160deg, #0D0A05 0%, #1A1208 40%, #0A0804 100%);
+  }
+
+  .hero-texture {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.6;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 920px;
+    padding: 2rem;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  .hero-brand {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0.85;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--cream);
+    margin-bottom: 0.3em;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-family: 'Crimson Pro', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(245,237,216,0.7);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-dates {
+    display: inline-flex;
+    gap: 1.5rem;
+    align-items: center;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 100px;
+    padding: 0.6rem 1.8rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    margin-bottom: 2.5rem;
+  }
+  .hero-dates span { opacity: 0.4; font-weight: 300; }
+
+  /* ── EARLY BIRD BADGE ── */
+  .early-bird-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.08));
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 8px;
+    padding: 1rem 1.8rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .early-bird-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .early-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .early-price-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    color: rgba(245,237,216,0.5);
+  }
+
+  .regular-price-hero {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: rgba(245,237,216,0.4);
+    text-decoration: line-through;
+  }
+
+  .divider-v { width: 1px; height: 3rem; background: rgba(201,168,76,0.3); }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: linear-gradient(135deg, var(--gold) 0%, #B8922F 100%);
+    color: var(--deep);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 30px rgba(201,168,76,0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(201,168,76,0.6);
+  }
+
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #25D366;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 1rem 2.2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+  }
+  .btn-whatsapp:hover {
+    transform: translateY(-2px);
+    background: #1ebe5d;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(201,168,76,0.45);
+    font-size: 0.72rem;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  /* ── SECTIONS ── */
+  .section { padding: 6rem 2rem; }
+  .container { max-width: 860px; margin: 0 auto; }
+  .container-wide { max-width: 1100px; margin: 0 auto; }
+
+  .label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--earth);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .lead {
+    font-size: 1.2rem;
+    color: var(--text-soft);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, #fff8ed, #fef3d8);
+    border-left: 4px solid var(--gold);
+    padding: 1.5rem 2rem;
+    margin: 2.5rem 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .highlight-box p {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--text);
+    margin: 0;
+  }
+
+  /* ── PROBLEM ── */
+  .problem-section {
+    background: var(--cream-light);
+    padding: 7rem 2rem;
+  }
+
+  /* ── QUOTE ── */
+  .quote-block {
+    background: var(--earth);
+    padding: 6rem 2rem;
+    text-align: center;
+  }
+  blockquote {
+    max-width: 700px;
+    margin: 0 auto;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3.5vw, 2.1rem);
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.4;
+    position: relative;
+  }
+  blockquote::before {
+    content: '\201C';
+    font-size: 8rem;
+    color: rgba(201,168,76,0.2);
+    position: absolute;
+    top: -3rem;
+    left: -2rem;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  blockquote cite {
+    display: block;
+    margin-top: 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-style: normal;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── GUIDE / SOLUTION ── */
+  .guide-section {
+    background: var(--bark);
+    color: var(--cream);
+    padding: 7rem 2rem;
+  }
+  .guide-section .label { color: var(--gold); }
+  .guide-section .section-title { color: var(--cream); }
+  .guide-section p { color: rgba(245,237,216,0.8); margin-bottom: 1.2rem; }
+  .guide-section .highlight-box {
+    background: rgba(201,168,76,0.08);
+    border-color: var(--gold);
+  }
+  .guide-section .highlight-box p { color: var(--cream); }
+
+  /* ── TIMELINE ── */
+  .plan-section {
+    background: white;
+    padding: 7rem 2rem;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 0;
+    margin-top: 3rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 2.2rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.5s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+  .timeline-dot {
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, var(--gold), #B8922F);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--deep);
+    box-shadow: 0 0 0 4px rgba(201,168,76,0.15);
+    position: relative;
+    z-index: 1;
+  }
+
+  .timeline-content { flex: 1; padding-bottom: 1rem; }
+  .timeline-day {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.25rem;
+  }
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--earth);
+    margin-bottom: 0.4rem;
+  }
+  .timeline-desc {
+    font-size: 1rem;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  /* ── HOTELS ── */
+  .hotels-section {
+    background: var(--cream-light);
+    padding: 6rem 2rem;
+  }
+  .hotel-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  @media (max-width: 750px) { .hotel-cards { grid-template-columns: 1fr; } }
+
+  .hotel-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease;
+  }
+  .hotel-card:hover { transform: translateY(-4px); }
+  .hotel-top {
+    background: linear-gradient(135deg, var(--earth), var(--bark));
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .hotel-nights {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hotel-nights-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,237,216,0.5);
+    margin-top: 0.2rem;
+  }
+  .hotel-body { padding: 1.5rem; }
+  .hotel-location {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .hotel-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--earth);
+    margin-bottom: 0.4rem;
+  }
+  .hotel-type { font-size: 0.92rem; color: var(--text-soft); }
+
+  /* ── INCLUDED ── */
+  .included-section {
+    background: white;
+    padding: 7rem 2rem;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+  @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
+
+  .check-list { list-style: none; padding: 0; }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    color: var(--text-soft);
+    line-height: 1.5;
+  }
+  .check-list li::before {
+    content: '✓';
+    color: var(--leaf);
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 0.1em;
+  }
+  .x-list li::before { content: '✗'; color: var(--terracotta); }
+  .col-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--earth);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--gold);
+    display: inline-block;
+  }
+
+  /* ── EARLY BIRD PRICING SECTION ── */
+  .price-section {
+    background: var(--deep);
+    padding: 8rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .price-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(201,168,76,0.12) 0%, transparent 70%);
+  }
+
+  .pricing-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    max-width: 680px;
+    margin: 3rem auto;
+  }
+  @media (max-width: 600px) { .pricing-cards { grid-template-columns: 1fr; } }
+
+  .price-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    transition: transform 0.3s ease;
+  }
+  .price-card.featured {
+    background: linear-gradient(135deg, rgba(201,168,76,0.22), rgba(201,168,76,0.10));
+    border-color: var(--gold);
+    transform: scale(1.03);
+  }
+  .price-card.featured:hover { transform: scale(1.05); }
+
+  .price-badge {
+    position: absolute;
+    top: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--terracotta);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .price-card-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .price-tag {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 3.8rem);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.15em;
+  }
+
+  .price-per {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    color: rgba(245,237,216,0.45);
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+
+  .seats-indicator {
+    display: flex;
+    gap: 0.3rem;
+    justify-content: center;
+    margin: 1rem 0;
+  }
+  .seat {
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.2);
+    border: 1.5px solid rgba(201,168,76,0.4);
+  }
+  .seat.filled { background: var(--gold); border-color: var(--gold); }
+
+  .seats-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    color: rgba(245,237,216,0.5);
+    margin-bottom: 1.5rem;
+  }
+
+  .price-note {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: rgba(245,237,216,0.55);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+
+  .payment-info {
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    padding: 1.2rem 1.8rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: rgba(245,237,216,0.6);
+    line-height: 1.7;
+  }
+  .payment-info strong { color: var(--gold-light); }
+
+  /* ── CANCELLATION ── */
+  .cancellation-section {
+    background: var(--cream-light);
+    padding: 5.5rem 2rem;
+  }
+  .policy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 720px) { .policy-grid { grid-template-columns: 1fr; } }
+
+  .policy-card {
+    background: white;
+    border-radius: 8px;
+    padding: 1.8rem;
+    text-align: center;
+    border-top: 3px solid var(--gold);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+  }
+  .policy-card .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .policy-card p { font-size: 0.95rem; color: var(--text-soft); margin: 0; }
+
+  /* ── CTA FINAL ── */
+  .cta-section {
+    background: linear-gradient(135deg, #1A1208 0%, #2C1F0E 50%, #1A1208 100%);
+    padding: 8rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .cta-section .section-title { color: var(--cream); }
+  .cta-section .lead { color: rgba(245,237,216,0.7); max-width: 600px; margin-left: auto; margin-right: auto; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--deep);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: rgba(245,237,216,0.35);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .footer a { color: var(--gold); text-decoration: none; }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+    display: block;
+    font-style: italic;
+  }
+
+  /* ── STICKY BAR ── */
+  .sticky-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(18,12,4,0.97);
+    border-top: 1px solid rgba(201,168,76,0.3);
+    backdrop-filter: blur(10px);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    z-index: 100;
+    flex-wrap: wrap;
+    box-shadow: 0 -4px 30px rgba(0,0,0,0.5);
+  }
+  .sticky-bar p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    color: rgba(245,237,216,0.65);
+    margin: 0;
+  }
+  .sticky-bar .early-tag {
+    background: var(--terracotta);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 4px;
+  }
+  .sticky-bar .btn-primary, .sticky-bar .btn-whatsapp {
+    padding: 0.6rem 1.3rem;
+    font-size: 0.82rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+  .fade-in {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    .btn-group { flex-direction: column; align-items: center; }
+    .hero-dates { flex-direction: column; gap: 0.4rem; }
+    .timeline::before { left: 1.2rem; }
+    .sticky-bar { flex-direction: column; gap: 0.5rem; padding: 0.8rem; }
+    .early-bird-hero { flex-direction: column; gap: 0.7rem; }
+    .divider-v { display: none; }
+  }
+
+  /* whatsapp svg inline */
+  .wa-icon { flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  🌿 <strong>EARLY BIRD:</strong> Las primeras <span class="counter">6 plazas</span> a <strong>1.395 €</strong> · Después sube a 1.595 € · Grupo máximo <strong>10 personas</strong>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-content">
+    <p class="hero-brand">Renace Viajando Experiencias</p>
+    <h1 class="hero-title">
+      Sri Lanka
+      <em>El Despertar<br>de los Sentidos</em>
+    </h1>
+    <p class="hero-subtitle">10 días · 9 noches · Ayurveda · Yoga · Cultura · Naturaleza</p>
+
+    <div class="hero-dates">
+      <strong>14 Octubre</strong>
+      <span>✦</span>
+      <strong>24 Octubre 2026</strong>
+    </div>
+
+    <div class="early-bird-hero">
+      <div>
+        <div class="early-bird-label">🔥 Early Bird · Primeras 6 plazas</div>
+        <div class="early-price">1.395€</div>
+        <div class="early-price-sub">por persona · hab. doble</div>
+      </div>
+      <div class="divider-v"></div>
+      <div>
+        <div class="early-bird-label" style="color:rgba(245,237,216,0.4);">Precio normal</div>
+        <div class="regular-price-hero">1.595€</div>
+        <div class="early-price-sub">después de las 6 primeras</div>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <a href="#reservar" class="btn-primary">→ Quiero mi plaza early bird</a>
+      <a href="https://wa.me/34623211468?text=Hola%2C%20quiero%20información%20sobre%20Sri%20Lanka%20El%20Despertar%20de%20los%20Sentidos" target="_blank" class="btn-whatsapp">
+        <svg class="wa-icon" width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+  <p class="scroll-hint">↓ · · · desplaza · · · ↓</p>
+</section>
+
+<!-- ══════════ PROBLEMA ══════════ -->
+<section class="problem-section">
+  <div class="container fade-in">
+    <span class="label">¿Te suena esto?</span>
+    <h2 class="section-title">Llevas meses —quizás años— sintiéndote <em>vacía por dentro</em></h2>
+
+    <p class="lead">No es solo el trabajo. No es solo el estrés. Es algo más profundo.</p>
+
+    <p>Es esa sensación de que el cuerpo va en piloto automático mientras tú miras desde lejos. Te levantas cansada después de dormir. Tienes todo lo que necesitas y sin embargo… algo falta. Una chispa. Un centro. Una razón para respirar hondo.</p>
+
+    <div class="highlight-box">
+      <p>"Hago todo bien y aun así me siento agotada. ¿Cuándo fue la última vez que me sentí realmente <strong>presente</strong>?"</p>
+    </div>
+
+    <p>La vida moderna nos ha robado algo muy valioso: la conexión con nosotras mismas. Con nuestro cuerpo. Con la naturaleza. Con el silencio que lo cura todo.</p>
+
+    <p>Y la respuesta no está en otro fin de semana de spa. Ni en otra app de meditación. Ni en otro suplemento vitamínico. La respuesta lleva milenios esperándote al otro lado del mundo.</p>
+  </div>
+</section>
+
+<!-- ══════════ QUOTE ══════════ -->
+<div class="quote-block">
+  <blockquote>
+    "No vienes a Sri Lanka a escapar de tu vida. Vienes para recordar quién eres antes de que el mundo te dijera quién debías ser."
+    <cite>— Renace Viajando Experiencias</cite>
+  </blockquote>
+</div>
+
+<!-- ══════════ SOLUCIÓN ══════════ -->
+<section class="guide-section">
+  <div class="container fade-in">
+    <span class="label">El camino de vuelta a ti</span>
+    <h2 class="section-title">Imagina que existe un lugar donde <em>el tiempo se ralentiza</em></h2>
+
+    <p>Un lugar donde las palmeras doblan suavemente con la brisa del Índico. Donde cada mañana comienza con yoga al amanecer sobre tierra rojiza. Donde un médico Ayurveda te mira y, sin que digas nada, sabe exactamente qué necesita tu cuerpo.</p>
+
+    <p>Ese lugar existe. Se llama <strong style="color:var(--gold)">Sri Lanka</strong>. Y en octubre de 2026, nosotros te llevamos allí.</p>
+
+    <div class="highlight-box">
+      <p style="color:var(--cream);">Renace Viajando no organiza tours. Diseñamos experiencias que te transforman. Este viaje ha sido construido para que cuando llegues a casa diez días después, no seas la misma persona que se fue.</p>
+    </div>
+
+    <p>Rosa, tu instructora de yoga, te llevará cada mañana a un estado de presencia que quizás no has sentido en años. El médico Ayurveda te dará una consulta personalizada y diseñará tratamientos únicos para <em>tu</em> cuerpo, <em>tu</em> energía, <em>tu</em> momento vital. No hay programa genérico. Solo el tuyo.</p>
+
+    <p>Y todo esto con un grupo máximo de <strong style="color:var(--gold)">10 personas</strong>. No un autobús de 40 turistas. Un círculo íntimo donde las conexiones también sanan.</p>
+  </div>
+</section>
+
+<!-- ══════════ ITINERARIO ══════════ -->
+<section class="plan-section">
+  <div class="container-wide">
+    <div class="fade-in" style="text-align:center; max-width:650px; margin:0 auto 1rem;">
+      <span class="label">14 – 24 Octubre 2026</span>
+      <h2 class="section-title">10 días que <em>lo cambian todo</em></h2>
+      <p class="lead">Cada día tiene un propósito: llevarte de la tensión a la plenitud, paso a paso.</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot">01</div>
+        <div class="timeline-content">
+          <p class="timeline-day">Miércoles 14 Oct · Llegada</p>
+          <p class="timeline-title">Bienvenida al paraíso · Sigiriya</p>
+          <p class="timeline-desc">El aeropuerto de Colombo te recibe con el saludo ancestral "Ayubowan" — <em>Que vivas larga vida</em>. Mientras el coche avanza hacia Sigiriya, la selva tropical se despliega a tu ventana. Primera cena juntas. Primera noche de un sueño diferente.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">02</div>
+        <div class="timeline-content">
+          <p class="timeline-day">Jueves 15 Oct · El comienzo</p>
+          <p class="timeline-title">Primer yoga + Consulta Ayurveda personalizada</p>
+          <p class="timeline-desc">Rosa abre el día con tu primera sesión de yoga al amanecer. Después, el médico Ayurveda te recibe en consulta: evalúa tu constitución (dosha), diagnóstico por pulso, y diseña un programa de tratamientos exclusivo para ti. Esta consulta, incluida en el precio, vale cientos de euros por sí sola.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">03</div>
+        <div class="timeline-content">
+          <p class="timeline-day">Viernes 16 Oct · Movimiento</p>
+          <p class="timeline-title">Programa Wellness + Kayak al atardecer</p>
+          <p class="timeline-desc">Tus tratamientos Ayurveda personalizados: aceites de hierbas medicinales, terapia de vapor, técnicas de relajación profunda. Al atardecer, kayak en el lago con vistas panorámicas a la legendaria Roca del León de Sigiriya reflejada en el agua.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">4-5</div>
+        <div class="timeline-content">
+          <p class="timeline-day">Sáb 17 – Dom 18 Oct · La profundidad</p>
+          <p class="timeline-title">Wellness + Sigiriya Lion's Rock al atardecer</p>
+          <p class="timeline-desc">Dos días para que los tratamientos hagan su trabajo. Tu cuerpo empieza a soltar capas de tensión acumuladas durante años. El domingo por la tarde, subida a la Roca de Sigiriya — fortaleza rupestre del siglo V — con la luz dorada del atardecer. Un momento que se queda contigo para siempre.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">06</div>
+        <div class="timeline-content">
+          <p class="timeline-day">Lunes 19 Oct · Cultura y aromas</p>
+          <p class="timeline-title">Dambulla UNESCO + Jardín de Especias · Kandy</p>
+          <p class="timeline-desc">El Templo Cueva de Dambulla: cinco cuevas con frescos budistas del siglo I a.C., Patrimonio Mundial UNESCO. Después, jardines de especias de Matale donde descubrirás los secretos de la medicina Ayurveda en su fuente. Llegas a la ciudad sagrada de Kandy.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">07</div>
+        <div class="timeline-content">
+          <p class="timeline-day">Martes 20 Oct · Lo sagrado</p>
+          <p class="timeline-title">Templo del Diente de Buda + Tour por Kandy</p>
+          <p class="timeline-desc">Visita al Templo del Diente de Buda, uno de los lugares más sagrados del mundo budista y Patrimonio UNESCO. Después, el mercado de Kandy, templos hindúes con arquitectura milenaria, y desde Arthur's Seat: las mejores vistas de la ciudad y sus colinas de niebla.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">08</div>
+        <div class="timeline-content">
+          <p class="timeline-day">Miércoles 21 Oct · Naturaleza y sabor</p>
+          <p class="timeline-title">Jardín Botánico Real + Gastronomía ancestral · Negombo</p>
+          <p class="timeline-desc">60 hectáreas de paraíso botánico en Peradeniya: palmeras reales, orquídeas silvestres, árboles centenarios. Después, el Hela Bojun — gastronomía ancestral de Sri Lanka servida en hojas de plátano, cocinada con técnicas de más de mil años. Te trasladas a Negombo.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">09</div>
+        <div class="timeline-content">
+          <p class="timeline-day">Jueves 22 Oct · El regalo final</p>
+          <p class="timeline-title">Yoga en la playa + Día libre en el Índico</p>
+          <p class="timeline-desc">Última sesión de yoga. Esta vez frente al mar. La brisa salada, el sonido de las olas, la arena entre los dedos. El resto del día es tuyo: nada, pasea, lee, o simplemente siéntate a contemplar el horizonte del Índico. No hay agenda. Solo ser.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">10</div>
+        <div class="timeline-content">
+          <p class="timeline-day">Viernes 24 Oct · El regreso</p>
+          <p class="timeline-title">Último desayuno + Transfer al aeropuerto</p>
+          <p class="timeline-desc">Desayuno incluido. Transfer al aeropuerto de Colombo. Pero ya no vuelves igual que llegaste. Sri Lanka se lleva dentro de una manera que es muy difícil de explicar. Solo se entiende cuando lo vives.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HOTELES ══════════ -->
+<section class="hotels-section">
+  <div class="container-wide fade-in">
+    <div style="text-align:center; max-width:600px; margin:0 auto 1rem;">
+      <span class="label">Alojamiento</span>
+      <h2 class="section-title">Donde el descanso <em>también cura</em></h2>
+      <p class="lead" style="max-width:500px; margin:0 auto;">Hoteles seleccionados con intención: entornos que prolongan la experiencia de bienestar.</p>
+    </div>
+    <div class="hotel-cards">
+      <div class="hotel-card">
+        <div class="hotel-top">
+          <div class="hotel-nights">5</div>
+          <div class="hotel-nights-label">noches</div>
+        </div>
+        <div class="hotel-body">
+          <p class="hotel-location">📍 Sigiriya</p>
+          <p class="hotel-name">Kaveri Ayurveda Resort</p>
+          <p class="hotel-type">Habitación doble estándar · Media pensión</p>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-top">
+          <div class="hotel-nights">2</div>
+          <div class="hotel-nights-label">noches</div>
+        </div>
+        <div class="hotel-body">
+          <p class="hotel-location">📍 Kandy</p>
+          <p class="hotel-name">Earls Regent</p>
+          <p class="hotel-type">Habitación doble estándar · Media pensión</p>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-top">
+          <div class="hotel-nights">2</div>
+          <div class="hotel-nights-label">noches</div>
+        </div>
+        <div class="hotel-body">
+          <p class="hotel-location">📍 Negombo</p>
+          <p class="hotel-name">Ranweli Resort</p>
+          <p class="hotel-type">Habitación doble estándar · Media pensión</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ INCLUIDO / EXCLUIDO ══════════ -->
+<section class="included-section">
+  <div class="container-wide fade-in">
+    <div style="text-align:center; max-width:600px; margin:0 auto;">
+      <span class="label">Sin letra pequeña</span>
+      <h2 class="section-title">Qué está dentro, <em>qué no</em></h2>
+    </div>
+    <div class="two-col">
+      <div>
+        <p class="col-title">✓ Incluido</p>
+        <ul class="check-list">
+          <li>Recibimiento en el aeropuerto de Colombo</li>
+          <li>9 desayunos en el restaurante del hotel</li>
+          <li>9 cenas en el restaurante del hotel</li>
+          <li>Alojamiento en las categorías indicadas</li>
+          <li>Todos los traslados en autocar climatizado</li>
+          <li>Guía de habla inglesa con conductor</li>
+          <li>2 botellas de agua diarias por persona</li>
+          <li>Consulta médica Ayurveda (primera consulta gratuita)</li>
+          <li>Sesiones diarias de yoga con Rosa</li>
+          <li>Permiso entrada Templo del Diente de Buda</li>
+          <li>Permiso entrada Jardín Botánico Real</li>
+          <li>Kayak guiado en el lago</li>
+          <li>Entrada Templo Cueva de Dambulla</li>
+          <li>Tour guiado jardín de especias de Matale</li>
+          <li>Tour por la ciudad de Kandy</li>
+          <li>Visita al centro gastronómico Hela Bojun</li>
+          <li>Alojamiento del conductor</li>
+          <li>Peajes y aparcamientos</li>
+          <li>Franquicia de equipaje: 32 kg por persona</li>
+          <li>Todos los impuestos de Sri Lanka</li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title" style="color:var(--terracotta);">✗ No incluido</p>
+        <ul class="check-list x-list">
+          <li>Vuelos internacionales</li>
+          <li>Visado de Sri Lanka (trámite online, fácil)</li>
+          <li>Almuerzos</li>
+          <li>Tratamientos Ayurveda (opcionales, se pagan en el hotel)</li>
+          <li>Check-in anticipado o check-out tardío</li>
+          <li>Permisos de cámara y vídeo</li>
+          <li>Bebidas</li>
+          <li>Gastos personales</li>
+          <li>Propinas</li>
+          <li>Seguro de viaje</li>
+        </ul>
+        <div style="margin-top:1.5rem; background:#fff3cd; border-radius:8px; padding:1.2rem 1.4rem; border-left:3px solid var(--gold);">
+          <p style="font-size:0.92rem; color:var(--text-soft); margin:0; font-style:italic;"><strong>Sobre los tratamientos:</strong> El médico Ayurveda diseñará tu programa personalizado en la consulta del Día 2. Los tratamientos son opcionales y se abonan directamente con el resort. No estás obligada a nada.</p>
+        </div>
+        <div style="margin-top:1rem; background:#e8f5e9; border-radius:8px; padding:1.2rem 1.4rem; border-left:3px solid var(--leaf);">
+          <p style="font-size:0.92rem; color:var(--text-soft); margin:0;"><strong style="color:var(--leaf);">Visado Sri Lanka:</strong> Trámite online sencillo en <a href="https://eta.gov.lk/slvisa/" target="_blank" style="color:var(--leaf);">eta.gov.lk</a> · Te guiamos en el proceso.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PRECIO EARLY BIRD ══════════ -->
+<section class="price-section" id="reservar">
+  <div style="position:relative; z-index:1;">
+    <span class="label" style="display:block; color:var(--gold); margin-bottom:0.8rem;">Precio e inscripción</span>
+    <h2 class="section-title" style="color:var(--cream); max-width:600px; margin:0 auto 0.5rem;">Elige tu <em>plaza ahora</em></h2>
+    <p style="color:rgba(245,237,216,0.5); font-size:1rem; max-width:480px; margin:0 auto 1rem; font-family:'DM Sans',sans-serif; font-size:0.9rem;">Grupo máximo: 10 personas · 14–24 Octubre 2026</p>
+
+    <div class="pricing-cards">
+
+      <!-- EARLY BIRD -->
+      <div class="price-card featured">
+        <div class="price-badge">🔥 Oferta early bird</div>
+        <span class="price-card-label">Primeras 6 plazas</span>
+        <div class="price-tag">1.395€</div>
+        <div class="price-per">POR PERSONA · HAB. DOBLE</div>
+
+        <div class="seats-indicator" title="6 plazas disponibles a este precio">
+          <div class="seat"></div>
+          <div class="seat"></div>
+          <div class="seat"></div>
+          <div class="seat"></div>
+          <div class="seat"></div>
+          <div class="seat"></div>
+        </div>
+        <p class="seats-label">6 plazas a este precio</p>
+
+        <a href="https://wa.me/34623211468?text=Hola%2C%20quiero%20reservar%20mi%20plaza%20EARLY%20BIRD%20en%20Sri%20Lanka%20El%20Despertar%20de%20los%20Sentidos" target="_blank" class="btn-primary" style="width:100%; justify-content:center; margin-bottom:0.8rem;">
+          → Reservar plaza early bird
+        </a>
+        <p style="font-family:'DM Sans',sans-serif; font-size:0.78rem; color:rgba(245,237,216,0.35);">Antes de que se agoten</p>
+      </div>
+
+      <!-- REGULAR -->
+      <div class="price-card">
+        <span class="price-card-label" style="color:rgba(201,168,76,0.5);">Precio normal</span>
+        <div class="price-tag" style="color:rgba(201,168,76,0.5);">1.595€</div>
+        <div class="price-per">POR PERSONA · HAB. DOBLE</div>
+
+        <div style="height:3.5rem; margin:1rem 0;"></div>
+        <p class="seats-label">Plazas 7 a 10</p>
+
+        <a href="https://wa.me/34623211468?text=Hola%2C%20quiero%20información%20sobre%20Sri%20Lanka%20El%20Despertar%20de%20los%20Sentidos" target="_blank" class="btn-whatsapp" style="width:100%; justify-content:center; margin-bottom:0.8rem;">
+          <svg class="wa-icon" width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Consultar disponibilidad
+        </a>
+        <p style="font-family:'DM Sans',sans-serif; font-size:0.78rem; color:rgba(245,237,216,0.25);">Asegura tu plaza</p>
+      </div>
+    </div>
+
+    <!-- Suplemento individual -->
+    <p style="color:rgba(245,237,216,0.45); font-family:'DM Sans',sans-serif; font-size:0.88rem; margin-bottom:2rem;">
+      Suplemento habitación individual: <strong style="color:var(--gold);">+550€</strong>
+    </p>
+
+    <div class="payment-info">
+      <strong>Confirmación de plaza:</strong> reserva por <strong style="color:var(--gold-light);">200 €</strong> (no reembolsable)<br>
+      Saldo restante: 60 días antes de la salida<br>
+      <span style="opacity:0.7;">También puedes abonar el importe total en la confirmación.</span>
+    </div>
+
+    <div class="btn-group" style="justify-content:center;">
+      <a href="https://wa.me/34623211468?text=Hola%2C%20quiero%20reservar%20mi%20plaza%20EARLY%20BIRD%20en%20Sri%20Lanka%20El%20Despertar%20de%20los%20Sentidos" target="_blank" class="btn-primary" style="font-size:1.05rem; padding:1.1rem 2.5rem;">
+        → Reservar por WhatsApp
+      </a>
+      <a href="https://calendly.com/renaceviajandoexperiencias/agenda-tu-llamada" target="_blank" class="btn-whatsapp" style="font-size:1.05rem; padding:1.1rem 2.5rem; background:#1a73e8;">
+        📞 Agendar llamada gratuita
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CANCELACIÓN ══════════ -->
+<section class="cancellation-section">
+  <div class="container-wide fade-in">
+    <div style="text-align:center; max-width:600px; margin:0 auto 1rem;">
+      <span class="label">Política de cancelación</span>
+      <h2 class="section-title">Reserva con <em>total tranquilidad</em></h2>
+    </div>
+    <div class="policy-grid">
+      <div class="policy-card">
+        <div class="big-num">+60</div>
+        <p><strong>días antes</strong><br>Reembolso completo<br><span style="color:var(--leaf); font-weight:600;">100% devuelto ✓</span></p>
+      </div>
+      <div class="policy-card">
+        <div class="big-num">45–60</div>
+        <p><strong>días antes</strong><br>Cancelación parcial<br><span style="color:var(--gold); font-weight:600;">50% de cargo</span></p>
+      </div>
+      <div class="policy-card">
+        <div class="big-num">–44</div>
+        <p><strong>días antes</strong><br>Sin reembolso<br><span style="color:var(--terracotta); font-weight:600;">100% de cargo</span></p>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:1.5rem; font-size:0.95rem; color:var(--text-soft); font-style:italic;">Cancelaciones por escrito · Sujeto a política de los hoteles</p>
+  </div>
+</section>
+
+<!-- ══════════ CTA FINAL ══════════ -->
+<section class="cta-section">
+  <div class="container fade-in" style="text-align:center;">
+    <span class="label" style="display:block; color:var(--gold); margin-bottom:1rem;">¿Lista para el despertar?</span>
+    <h2 class="section-title">El mundo se detiene.<br><em>Tú vuelves a vivir.</em></h2>
+    <p class="lead">En 10 días en Sri Lanka habrás dormido como no dormías en años. Habrás respirado con intención. Habrás comido despacio. Habrás sentido el sol tropical en tu piel. Y lo más importante: habrás recordado que eres mucho más que tu lista de tareas.</p>
+    <p class="lead" style="margin-bottom:2.5rem;">Solo quedan <strong style="color:var(--gold);">10 plazas</strong>. Las 6 primeras a precio early bird. Cuando se llena, se cierra.</p>
+    <div class="btn-group" style="justify-content:center;">
+      <a href="https://wa.me/34623211468?text=Hola%2C%20quiero%20reservar%20mi%20plaza%20EARLY%20BIRD%20en%20Sri%20Lanka%20El%20Despertar%20de%20los%20Sentidos" target="_blank" class="btn-primary" style="font-size:1.1rem; padding:1.2rem 2.8rem;">
+        → Quiero mi plaza early bird
+      </a>
+      <a href="https://calendly.com/renaceviajandoexperiencias/agenda-tu-llamada" target="_blank" style="font-size:1.1rem; padding:1.2rem 2.8rem; background:#1a73e8;" class="btn-whatsapp">
+        📞 Agendar llamada gratuita
+      </a>
+    </div>
+    <p style="margin-top:2.5rem; font-size:0.88rem; color:rgba(245,237,216,0.25); font-family:'DM Sans',sans-serif;">
+      Renace Viajando Experiencias<br>
+      Organizado con Hasthi Voyage Pvt Ltd · Sri Lanka
+    </p>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <span class="footer-logo">Renace Viajando</span>
+  <p style="margin-bottom:0.5rem;">Experiencias que transforman · Sri Lanka · Octubre 2026</p>
+  <p>
+    <a href="https://wa.me/34623211468">WhatsApp</a> ·
+    <a href="/cdn-cgi/l/email-protection#7b2f2e3e363a3237">Email</a> ·
+    <a href="https://www.instagram.com/TUPERFIL" target="_blank">Instagram</a>
+  </p>
+  <p style="margin-top:1rem; font-size:0.72rem; opacity:0.35;">Programa operado en destino por Hasthi Voyage Pvt Ltd · Wennappuwa, Sri Lanka · Ref. HVSPRO010226-001</p>
+</footer>
+
+<!-- ══════════ STICKY BAR ══════════ -->
+<div class="sticky-bar">
+  <p>🌿 <strong style="color:var(--gold-light);">Sri Lanka</strong> · 14–24 Oct 2026 · 10 personas máx.</p>
+  <span class="early-tag">🔥 Early Bird 1.395€</span>
+  <a href="https://calendly.com/renaceviajandoexperiencias/agenda-tu-llamada" target="_blank" style="background:#1a73e8;" class="btn-whatsapp">📞 Llamada</a>
+  <a href="https://wa.me/34623211468?text=Hola%2C%20quiero%20información%20sobre%20Sri%20Lanka%20El%20Despertar%20de%20los%20Sentidos" target="_blank" class="btn-whatsapp">
+    <svg class="wa-icon" width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in, .timeline-item').forEach(el => observer.observe(el));
+
+  document.qu
